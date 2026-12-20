@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9fa">
+  <meta name="description"
+    content="Portfólio de Rafael Montenegro Ribeiro, estudante de Engenharia da Computação na USF. Projetos de eletrônica, programação e sistemas embarcados.">
+  <meta property="og:title" content="Portfolio Rafamonte — Rafael Montenegro Ribeiro">
+  <meta property="og:description"
+    content="Curiosidade, engenharia e tecnologia em construção. Conheça os projetos de Rafael Montenegro Ribeiro.">
+  <meta property="og:type" content="website">
+  <title>Portfolio Rafamonte — Rafael Montenegro Ribeiro</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tastes.css">
+  <link rel="stylesheet" href="fx.css">
+  <link rel="stylesheet" href="ajustes.css">
+  <script>try { if (sessionStorage.getItem('rafamonte-booted')) document.documentElement.classList.add('no-boot'); } catch (e) { }</script>
+  <script src="script.js" defer></script>
+  <script src="fx.js" defer></script>
+</head>
+
+<body>
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <div class="boot-log" id="boot-log"></div>
+      <div class="boot-bar"><i></i></div>
+      <p class="boot-skip mono"></p>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
+  <a class="skip-link" href="#main" data-i18n="skip">Pular para o conteúdo</a>
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Rafamonte — início"><span
+          class="brand-mark">R:</span><span>Rafamonte<span class="brand-dot">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
+        aria-label="Abrir menu"><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="#inicio" class="nav-link active" data-i18n="nav.home">Início</a>
+        <a href="#sobre" class="nav-link" data-i18n="nav.about">Sobre</a>
+        <a href="#projetos" class="nav-link" data-i18n="nav.projects">Projetos</a>
+        <a href="#habilidades" class="nav-link" data-i18n="nav.skills">Habilidades</a>
+        <a href="#gostos" class="nav-link" data-i18n="nav.tastes">Gostos</a>
+        <a href="#contato" class="nav-link" data-i18n="nav.contact">Contato</a>
+        <div class="nav-tools">
+          <div class="language-switch" role="group" aria-label="Idioma">
+            <button type="button" data-lang="pt-BR" aria-pressed="true">PT</button><span
+              aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="theme-toggle" type="button" aria-label="Ativar modo escuro" title="Alternar tema"><svg
+              class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+            </svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.6 8.6 0 1 0 20.3 15.2Z" />
+            </svg></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-pad" id="inicio">
+      <div class="hero-grid shell">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span><span data-i18n="hero.eyebrow">ENGENHARIA DA COMPUTAÇÃO ·
+              USF</span></p>
+          <h1 data-i18n="hero.title">Olá, eu sou<br><span>Rafael Montenegro.</span></h1>
+          <p class="hero-roles mono" aria-hidden="true"><span class="prompt">&gt;</span><span id="role-text"></span><span
+              class="caret"></span></p>
+          <p class="hero-lead" data-i18n="hero.lead">Estudante de Engenharia da Computação, apaixonado por tecnologia,
+            eletrônica e desenvolvimento de soluções.</p>
+          <p class="hero-manifesto" data-i18n="hero.manifesto">Transformando curiosidade em projetos, ideias em
+            circuitos e conhecimento em tecnologia.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#projetos"><span
+                data-i18n="hero.ctaProjects">Conheça meus projetos</span><span aria-hidden="true">↗</span></a><a
+              class="button button-quiet" href="#sobre"><span data-i18n="hero.ctaAbout">Sobre mim</span><span
+                aria-hidden="true">↓</span></a><a class="button button-quiet" href="curriculo.pdf" target="_blank" rel="noopener"><span
+                data-i18n="hero.ctaCv">Currículo</span><span aria-hidden="true">↗</span></a></div>
+          <div class="hero-foot"><span class="mono">22°955' S&nbsp; 46°542' W</span><span
+              data-i18n="hero.location">BRAGANÇA PAULISTA, SP · BRASIL</span></div>
+        </div>
+      </div>
+      <div class="hero-scroll shell"><span class="scroll-line"></span><span class="mono" data-i18n="hero.scroll">ROLE
+          PARA EXPLORAR</span><span class="mono">01 — 08</span></div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>C</span><span>C++</span><span>RASPBERRY-PI</span><span>ARDUINO</span><span>NFC / RFID</span><span>HTML</span><span>CSS</span><span>PYTHON</span><span>GIT</span><span>LINUX</span><span>ESP32</span><span>SERVO</span><span>I/O</span><span>GITHUB</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section section-about section-pad" id="sobre">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="section-index">01</span><span data-i18n="about.kicker">QUEM ESTÁ POR TRÁS DOS
+              PROJETOS</span></p>
+          <h2 data-i18n="about.heading">Curioso por natureza.<br><span>Engenheiro em construção.</span></h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-visual about-photo">
+            <img src="imagens-site\img\foto-sobre.jpg"
+              alt="Rafael programando no notebook ao lado de um protótipo com sensores e display LCD, em um laboratório da USF"
+              width="960" height="1200" loading="lazy" decoding="async">
+          </div>
+          <div class="about-copy">
+            <p data-i18n="about.p1">Sou Rafael Montenegro Ribeiro, estudante de Engenharia da Computação na Universidade
+              São Francisco (USF), em Bragança Paulista. Estou no segundo semestre e gosto de aprender colocando a mão
+              na massa.</p>
+            <p data-i18n="about.p2">Tenho interesse por tecnologia, eletrônica, programação e automação. Gosto de
+              entender como as coisas funcionam — dos componentes de um circuito aos sistemas que conectam hardware e
+              software.</p>
+            <p data-i18n="about.p3">Na faculdade, venho desenvolvendo projetos com Arduino, circuitos eletrônicos,
+              programação em C e desenvolvimento web. Quero transformar cada conceito novo em algo que possa ser
+              testado, melhorado e compartilhado.</p>
+            <p data-i18n="about.p4">Também quero explorar cibersegurança, sistemas embarcados, desenvolvimento de
+              software e inteligência artificial. Por enquanto, sigo aprendendo e construindo um projeto de cada vez.
+            </p>
+            <div class="about-facts">
+              <div><span class="fact-value">02 º</span><span class="fact-label"
+                  data-i18n="about.fact1">SEMESTRE</span></div>
+              <div><span class="fact-value">USF</span><span class="fact-label" data-i18n="about.fact2">ENG. DA
+                  COMPUTAÇÃO</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-projects section-pad" id="projetos">
+      <div class="shell">
+        <div class="section-heading heading-row">
+          <div>
+            <p class="eyebrow"><span class="section-index">02</span><span data-i18n="projects.kicker">FEITO, TESTADO,
+                APRENDIDO</span></p>
+            <h2 data-i18n="projects.heading">Projetos que saíram<br><span>da bancada.</span></h2>
+          </div>
+          <p class="heading-note" data-i18n="projects.note">Cada projeto é uma oportunidade de conectar teoria com
+            prática — e de aprender algo que não estava no roteiro.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card project-featured">
+            <div class="project-visual visual-nfc has-photo photo-access">
+              <img class="project-photo" src="imagens-site\img\projeto-controle-acesso.jpg"
+                alt="Equipe ao lado do projeto de controle de acesso NFC/RFID na Feira de Projetos da USF"
+                width="1400" height="1050" loading="lazy" decoding="async">
+              <div class="visual-top mono"><span>PROJETO 001</span><span>2026 · USF</span></div>
+              <div class="visual-label mono">ACCESS CONTROL / NFC-RFID</div>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row">
+                <div>
+                  <p class="project-type" data-i18n="projects.academicFair">PROJETO ACADÊMICO · FEIRA DE PROJETOS USF</p>
+                  <h3 data-i18n="projects.nfcTitle">Sistema de Controle de Acesso</h3>
+                </div><span class="project-number mono">01</span>
+              </div>
+              <p data-i18n="projects.nfcDesc">Um protótipo de acesso que lê cartões NFC/RFID com o módulo RC522. O
+                Arduino verifica a autorização e aciona LEDs, buzzer e um servo motor que simula a abertura de uma
+                porta.</p>
+              <div class="tag-list"><span>Arduino</span><span>C/C++</span><span>RFID</span><span
+                  data-i18n="projects.embedded">Servo-Motor</span></div>
+              <div class="project-links"><a href="https://github.com/Famontegro/ProjetoNFC" target="_blank"
+                  rel="noreferrer" data-i18n="projects.repo">Ver repositório <span>↗</span></a><a
+                  href="https://lnkd.in/p/dWvZtk3d" target="_blank" rel="noreferrer" data-i18n="projects.more">Ver
+                  apresentação <span>↗</span></a></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-visual visual-code">
+              <div class="visual-top mono"><span>PROJETO 002</span><span>C / CLI</span></div>
+              <div class="terminal">
+                <div class="terminal-bar"><i></i><i></i><i></i><span class="mono">scientific_calc.c</span></div>
+                <pre class="mono"><span class="code-muted">01</span> <span class="code-purple">#include</span> <span class="code-green">&lt;stdio.h&gt;</span>
+<span class="code-muted">02</span>
+<span class="code-muted">03</span> <span class="code-purple">int</span> <span class="code-yellow">main</span>(<span class="code-purple">void</span>) {
+<span class="code-muted">04</span>   <span class="code-yellow">printf</span>(<span class="code-green">&quot;Calculadora científica\n&quot;</span>);
+<span class="code-muted">05</span>   <span class="code-yellow">printf</span>(<span class="code-green">&quot;44 menus · 107 operações\n&quot;</span>);
+<span class="code-muted">06</span>   <span class="code-purple">return</span> <span class="code-orange">0</span>;
+<span class="code-muted">07</span> }</pre>
+              </div>
+              <div class="visual-label mono">C / STDIO / 44 MENUS</div>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row">
+                <div>
+                  <p class="project-type" data-i18n="projects.personal">PROJETO PESSOAL</p>
+                  <h3 data-i18n="projects.calcTitle">Calculadora Científica em C</h3>
+                </div><span class="project-number mono">02</span>
+              </div>
+              <p data-i18n="projects.calcDesc">Uma calculadora científica com fórmulas em C, utilizando apenas uma
+                biblioteca: stdio.h. O código possui 44 menus, 107 operações diferentes e 3.069 linhas de código.</p>
+              <div class="tag-list"><span>C</span><span data-i18n="projects.logic">Lógica de programação</span><span
+                  data-i18n="projects.math">Operações matemáticas</span></div>
+              <div class="project-links"><a
+                  href="https://github.com/Famontegro/Calculadora-Cientifica-Avancada-em-C-usando-uma-Biblioteca"
+                  target="_blank" rel="noreferrer" data-i18n="projects.repo">Ver repositório <span>↗</span></a></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-visual visual-fire has-photo photo-fire">
+              <img class="project-photo" src="imagens-site\img\projeto-prevencao-incendios.jpg"
+                alt="Três colegas segurando o protótipo de prevenção de incêndios, uma casinha de madeira com sensor e display"
+                width="1400" height="1050" loading="lazy" decoding="async">
+              <div class="visual-top mono"><span>PROJETO 003</span><span data-i18n="projects.inProgress">EM
+                  DESENVOLVIMENTO</span></div>
+              <div class="visual-label mono">SENSING / PREVENTION / RESPONSE</div>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row">
+                <div>
+                  <p class="project-type" data-i18n="projects.academic">PROJETO ACADÊMICO</p>
+                  <h3 data-i18n="projects.fireTitle">Prevenção de Incêndios</h3>
+                </div><span class="project-number mono">03</span>
+              </div>
+              <p data-i18n="projects.fireDesc">Projeto acadêmico sobre o uso de tecnologia para identificar e prevenir
+                situações de risco. Os detalhes de funcionamento serão adicionados conforme o desenvolvimento avançar.
+              </p>
+              <div class="tag-list"><span data-i18n="projects.sensors">Sensores</span><span
+                  data-i18n="projects.automation">Automação</span><span data-i18n="projects.safety">Prevenção</span>
+              </div>
+              <div class="project-links"><span class="text-link" data-i18n="projects.detailsSoon">Detalhes em
+                  breve</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-skills section-pad" id="habilidades">
+      <div class="shell">
+        <div class="section-heading heading-row">
+          <div>
+            <p class="eyebrow"><span class="section-index">03</span><span data-i18n="skills.kicker">FERRAMENTAS NA
+                BANCADA</span></p>
+            <h2 data-i18n="skills.heading">O que estou<br><span>aprendendo a fazer.</span></h2>
+          </div>
+          <p class="heading-note" data-i18n="skills.note">Conhecimentos em evolução, construídos com estudo e prática.
+            Os níveis mostram minha experiência atual, não uma nota final.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-head"><span class="skill-icon">&lt;/&gt;</span>
+              <h3 data-i18n="skills.programming">Programação</h3><span class="skill-count mono">01 — 04</span>
+            </div>
+            <ul class="skill-list">
+              <li><span>C<em class="origin">USF</em></span><span class="level" data-i18n="skills.basicInter">Intermediário-avançado</span></li>
+              <li><span>Python<em class="origin">Curso em Vídeo</em></span><span class="level" data-i18n="skills.basic">Básico</span></li>
+              <li><span>HTML<em class="origin">Curso em Vídeo</em></span><span class="level" data-i18n="skills.advanced">Avançado</span></li>
+              <li><span>CSS<em class="origin">Curso em Vídeo</em></span><span class="level" data-i18n="skills.intermediate">Intermediário</span></li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <div class="skill-head"><span class="skill-icon">⌘</span>
+              <h3 data-i18n="skills.tools">Ferramentas</h3><span class="skill-count mono">02 — 04</span>
+            </div>
+            <ul class="skill-list">
+              <li><span>Git &amp; GitHub<em class="origin">Curso em Vídeo</em></span><span class="level" data-i18n="skills.gitLevel">Avançado</span></li>
+              <li><span>Visual Studio Code</span><span class="level" data-i18n="skills.daily">Uso acadêmico</span></li>
+              <li><span>Arduino IDE</span><span class="level" data-i18n="skills.daily">Uso acadêmico</span></li>
+              <li><span>Linux</span><span class="level" data-i18n="skills.basic">Básico</span></li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <div class="skill-head"><span class="skill-icon">⌁</span>
+              <h3 data-i18n="skills.electronics">Eletrônica</h3><em class="origin origin-card"
+                data-i18n="skills.allUsf">Tudo na USF</em><span class="skill-count mono">03 — 06</span>
+            </div>
+            <ul class="skill-list">
+              <li><span>Arduino</span><span class="level" data-i18n="skills.projects">Projetos acadêmicos</span></li>
+              <li><span data-i18n="skills.circuits">Circuitos eletrônicos</span><span class="level"
+                  data-i18n="skills.projects">Projetos acadêmicos</span></li>
+              <li><span data-i18n="skills.components">Componentes eletrônicos</span><span class="level"
+                  data-i18n="skills.learning">Em desenvolvimento</span></li>
+              <li><span data-i18n="skills.embedded">Sistemas embarcados</span><span class="level"
+                  data-i18n="skills.learning">Em desenvolvimento</span></li>
+              <li><span data-i18n="skills.sensors">Sensores e atuadores</span><span class="level"
+                  data-i18n="skills.learning">Em desenvolvimento</span></li>
+              <li><span data-i18n="skills.automation">Automação</span><span class="level" data-i18n="skills.learning">Em
+                  desenvolvimento</span></li>
+            </ul>
+          </article>
+        </div>
+        <div class="learned-from">
+          <span class="mono" data-i18n="skills.learnedKicker">ONDE APRENDI</span>
+          <span class="learned-item"><a class="origin" href="https://www.usf.edu.br" target="_blank"
+              rel="noreferrer">USF ↗</a><span data-i18n="skills.fromUsf">C e toda a parte de eletrônica</span></span>
+          <span class="learned-item"><a class="origin" href="https://www.cursoemvideo.com" target="_blank"
+              rel="noreferrer">Curso em Vídeo ↗</a><span data-i18n="skills.fromCev">Python, HTML, CSS, Git e
+              GitHub</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-interests section-pad" id="interesses">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="section-index">04</span><span data-i18n="interests.kicker">CURIOSIDADE TAMBÉM
+              É COMBUSTÍVEL</span></p>
+          <h2 data-i18n="interests.heading">Além do código<span class="accent-dot">.</span></h2>
+          <p class="interest-intro" data-i18n="interests.intro">O que me faz querer abrir mais uma aba, desmontar mais
+            um circuito e descobrir como tudo se conecta.</p>
+        </div>
+        <div class="interest-grid">
+          <div class="interest-card"><span class="interest-glyph">⌁</span><span
+              data-i18n="interests.electronics">Eletrônica e circuitos</span><span class="interest-arrow">↗</span></div>
+          <div class="interest-card"><span class="interest-glyph">⚙</span><span data-i18n="interests.robotics">Robótica
+              e automação</span><span class="interest-arrow">↗</span></div>
+          <div class="interest-card"><span class="interest-glyph">⌑</span><span
+              data-i18n="interests.security">Cibersegurança</span><span class="interest-arrow">↗</span></div>
+          <div class="interest-card"><span class="interest-glyph">✳</span><span data-i18n="interests.ai">Inteligência
+              artificial</span><span class="interest-arrow">↗</span></div>
+          <div class="interest-card"><span class="interest-glyph">▦</span><span data-i18n="interests.hardware">Hardware
+              e sistemas embarcados</span><span class="interest-arrow">↗</span></div>
+          <div class="interest-card"><span class="interest-glyph">⌘</span><span
+              data-i18n="interests.software">Desenvolvimento de software</span><span class="interest-arrow">↗</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tastes section-pad" id="gostos">
+      <div class="shell">
+        <div class="section-heading heading-row">
+          <div>
+            <p class="eyebrow"><span class="section-index">05</span><span data-i18n="tastes.kicker">UM POUCO ALÉM DA
+                TECNOLOGIA</span></p>
+            <h2 data-i18n="tastes.heading">Gostos pessoais<span class="accent-dot">.</span></h2>
+          </div>
+          <p class="heading-note" data-i18n="tastes.note">Música, pedaladas, filmes e fotografia também fazem parte de
+            quem sou fora da bancada.</p>
+        </div>
+        <div class="taste-grid">
+          <article class="taste-card taste-music">
+            <div class="taste-card-top"><span class="taste-icon">♫</span><span class="mono">01 / LISTENING</span></div>
+            <p class="taste-label" data-i18n="tastes.musicLabel">NA MINHA PLAYLIST</p>
+            <h3 data-i18n="tastes.musicTitle">Rock clássico e progressivo.</h3>
+            <p class="taste-description" data-i18n="tastes.musicDesc">Guitarras, letras marcantes e músicas que dão
+              vontade de ouvir o álbum inteiro.</p><a href="https://open.spotify.com/user/rafamonte98" target="_blank"
+              rel="noreferrer" class="taste-link"><span data-i18n="tastes.spotify">Spotify ·
+                Rafamonte</span><span>↗</span></a>
+            <div class="taste-equalizer" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </article>
+          <article class="taste-card taste-outdoors">
+            <div class="taste-card-top"><span class="taste-icon">↗</span><span class="mono">02 / OUTDOORS</span></div>
+            <p class="taste-label" data-i18n="tastes.rideLabel">NO CAMINHO</p>
+            <h3 data-i18n="tastes.rideTitle">Pedal, paisagem e pôr do sol.</h3>
+            <p class="taste-description" data-i18n="tastes.rideDesc">Gosto de andar de bike, explorar novos caminhos e
+              parar para fotografar a paisagem.</p><a href="https://www.strava.com/athletes/50667027" target="_blank"
+              rel="noreferrer" class="taste-link"><span data-i18n="tastes.strava">Strava · Rafael
+                Montenegro</span><span>↗</span></a>
+            <div class="taste-sun" aria-hidden="true"></div>
+          </article>
+          <article class="taste-card taste-cinema">
+            <div class="taste-card-top"><span class="taste-icon">▤</span><span class="mono">03 / ON SCREEN</span></div>
+            <p class="taste-label" data-i18n="tastes.screenLabel">TELA GRANDE E PEQUENA</p>
+            <h3 data-i18n="tastes.screenTitle">Filmes e séries, sem rótulo.</h3>
+            <p class="taste-description" data-i18n="tastes.screenDesc">Sou eclético com filmes e séries. Musical é o
+              único gênero que não costuma entrar na lista.</p>
+            <div class="taste-links"><a href="https://letterboxd.com/Rafamonte/" target="_blank" rel="noreferrer"
+                class="taste-link"><span>Letterboxd · Rafamonte</span><span>↗</span></a><a
+                href="https://www.serializd.com/user/Rafamonte/shows" target="_blank" rel="noreferrer"
+                class="taste-link"><span>Serializd · Rafamonte</span><span>↗</span></a></div>
+          </article>
+          <article class="taste-card taste-photo">
+            <div class="taste-card-top"><span class="taste-icon">◎</span><span class="mono">04 / PHOTOGRAPHY</span>
+            </div>
+            <p class="taste-label" data-i18n="tastes.photoLabel">OLHAR COM CALMA</p>
+            <h3 data-i18n="tastes.photoTitle">Paisagens que merecem uma pausa.</h3>
+            <p class="taste-description" data-i18n="tastes.photoDesc">Também fotografo paisagens, luzes de fim de tarde
+              e os lugares que encontro pelo caminho.</p><a href="https://www.flickr.com/photos/205078036@N07/"
+              target="_blank" rel="noreferrer" class="taste-link"><span data-i18n="tastes.flickr">Flickr · Rafael
+                Montenegro</span><span>↗</span></a>
+            <div class="taste-horizon" aria-hidden="true"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-journey section-pad" id="trajetoria">
+      <div class="shell journey-grid">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="section-index">06</span><span data-i18n="journey.kicker">UM PASSO DE CADA
+              VEZ</span></p>
+          <h2 data-i18n="journey.heading">Minha trajetória<span class="accent-dot">.</span></h2>
+          <p class="journey-note" data-i18n="journey.note">Ainda no começo, com bastante espaço pela frente para
+            aprender, experimentar e contribuir.</p>
+          <div class="cv-card">
+            <span class="cv-icon mono" aria-hidden="true">PDF</span>
+            <div class="cv-body">
+              <h3 data-i18n="cv.title">Currículo</h3>
+              <p data-i18n="cv.desc">Tudo isso em uma página só, sempre na versão mais recente.</p>
+              <div class="cv-actions">
+                <a class="button button-primary" href="curriculo.pdf" download="Curriculo-Rafael-Montenegro-Ribeiro.pdf"><span
+                    data-i18n="cv.download">Baixar PDF</span><span aria-hidden="true">↓</span></a>
+                <a class="button button-quiet" href="curriculo.pdf" target="_blank" rel="noopener"><span
+                    data-i18n="cv.view">Abrir</span><span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item"><span class="timeline-year mono">2025</span><span
+              class="timeline-marker"></span>
+            <div>
+              <h3 data-i18n="journey.y2025">Conclusão do Ensino Médio</h3>
+              <p data-i18n="journey.d2025">Uma etapa concluída e o início de novos planos na tecnologia.</p>
+            </div>
+          </article>
+          <article class="timeline-item"><span class="timeline-year mono">2026</span><span
+              class="timeline-marker"></span>
+            <div>
+              <h3 data-i18n="journey.y2026">Engenharia da Computação · USF</h3>
+              <p data-i18n="journey.d2026">Ingresso na Universidade São Francisco, campus Bragança Paulista. Segundo
+                semestre do curso.</p>
+            </div>
+          </article>
+          <article class="timeline-item"><span class="timeline-year mono">2026</span><span
+              class="timeline-marker"></span>
+            <div>
+              <h3 data-i18n="journey.yProjects">Projetos acadêmicos na prática</h3>
+              <p data-i18n="journey.dProjects">Programação, eletrônica, automação e sistemas embarcados em projetos que
+                conectam software e hardware.</p>
+            </div>
+          </article>
+          <article class="timeline-item timeline-future"><span class="timeline-year mono">2027...</span><span
+              class="timeline-marker"></span>
+            <div>
+              <h3 data-i18n="journey.future">O próximo capítulo está em aberto</h3>
+              <p data-i18n="journey.dFuture">Certificações, cursos e experiências profissionais — espaço reservado para
+                o que vem a seguir.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-terminal section-pad" id="terminal">
+      <div class="shell">
+        <div class="section-heading heading-row">
+          <div>
+            <p class="eyebrow"><span class="section-index">07</span><span data-i18n="terminal.kicker">PARA QUEM GOSTA DE
+                LINHA DE COMANDO</span></p>
+            <h2 data-i18n="terminal.heading">Prefere o terminal<span class="accent-dot">?</span></h2>
+          </div>
+          <p class="heading-note" data-i18n="terminal.note">Um terminal de mentira com respostas de verdade. Digite help
+            para começar ou toque em um comando.</p>
+        </div>
+        <div class="term" id="term">
+          <div class="term-bar"><i></i><i></i><i></i><span class="mono">rafael@rafamonte: ~</span></div>
+          <div class="term-body" id="term-body" role="log" aria-live="polite"></div>
+          <form class="term-form" id="term-form" autocomplete="off">
+            <label class="term-prompt" for="term-input">$</label>
+            <input id="term-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off"
+              autocomplete="off" placeholder="digite um comando" aria-label="Terminal">
+          </form>
+          <div class="term-chips">
+            <button type="button" data-cmd="help">help</button>
+            <button type="button" data-cmd="whoami">whoami</button>
+            <button type="button" data-cmd="projects">projects</button>
+            <button type="button" data-cmd="skills">skills</button>
+            <button type="button" data-cmd="contact">contact</button>
+            <button type="button" data-cmd="theme">theme</button>
+            <button type="button" data-cmd="matrix">matrix</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section-pad" id="contato">
+      <div class="shell">
+        <div class="contact-top">
+          <p class="eyebrow"><span class="section-index">08</span><span data-i18n="contact.kicker">CONTATO</span></p>
+          <h2 data-i18n="contact.heading">Vamos construir<br>algo interessante<span class="accent-dot">?</span></h2>
+          <p class="contact-lead" data-i18n="contact.lead">Estou aberto a oportunidades, projetos, conexões e
+            experiências que contribuam para minha evolução na tecnologia.</p>
+          <div class="contact-links"><a href="https://github.com/Famontegro" target="_blank" rel="noreferrer">GitHub
+              <span>↗</span></a><a href="https://www.linkedin.com/in/rafael-montenegro-ribeiro/" target="_blank"
+              rel="noreferrer">LinkedIn <span>↗</span></a><a href="https://www.instagram.com/famontegro/"
+              target="_blank" rel="noreferrer">Instagram <span>↗</span></a><a
+              href="mailto:rafamonte98@gmail.com">rafamonte98@gmail.com <span>↗</span></a><a href="curriculo.pdf" target="_blank" rel="noopener"
+              data-i18n="contact.cv">Currículo (PDF) <span>↗</span></a></div>
+        </div>
+        <div class="contact-form-wrap">
+          <div class="form-heading">
+            <h3 data-i18n="contact.formTitle">Entre em contato comigo</h3><span class="mono">HELLO@RAFAMONTE</span>
+          </div>
+          <form id="contact-form" action="https://formspree.io/f/mqppvzno" method="POST">
+            <label><span data-i18n="contact.name">Nome completo</span><input type="text" name="name" autocomplete="name"
+                required minlength="2" placeholder="Seu nome" data-i18n-placeholder="contact.namePlaceholder"></label>
+            <label><span data-i18n="contact.email">E-mail</span><input type="email" name="email" autocomplete="email"
+                required placeholder="voce@exemplo.com" data-i18n-placeholder="contact.emailPlaceholder"></label>
+            <label class="form-wide"><span><span data-i18n="contact.subject">Assunto</span> <small
+                  data-i18n="contact.optional">(opcional)</small></span><input type="text" name="subject"
+                placeholder="Sobre o que gostaria de conversar?"
+                data-i18n-placeholder="contact.subjectPlaceholder"></label>
+            <label class="form-wide"><span data-i18n="contact.message">Mensagem</span><textarea name="message" rows="4"
+                required minlength="10" placeholder="Conte um pouco sobre sua ideia..."
+                data-i18n-placeholder="contact.messagePlaceholder"></textarea></label>
+            <div class="form-submit form-wide"><button class="button button-primary" type="submit"><span
+                  data-i18n="contact.send">Enviar mensagem</span><span aria-hidden="true">↗</span></button><span
+                class="form-note" data-i18n="contact.formHint">Resposta diretamente no seu e-mail.</span></div>
+            <p class="form-status form-wide" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="form-footnote" data-i18n="contact.formFoot">Tem alguma ideia, projeto ou oportunidade interessante?
+            Entre em contato. Será um prazer conversar!</p>
+          <p class="form-setup" id="form-setup" hidden></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner"><a class="brand footer-brand" href="#inicio"><span
+          class="brand-mark">R:</span><span>Rafamonte<span class="brand-dot">.</span></span></a><span
+        class="footer-copy" data-i18n="footer.copy">Site feito com VibeCoding</span><span
+        class="mono footer-year">© 2026 · RAFAEL MONTENEGRO RIBEIRO</span><a class="back-top mono" href="#top"
+        data-i18n="footer.top">VOLTAR AO TOPO ↑</a></div>
+  </footer>
+</body>
+
+</html>
