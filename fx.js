@@ -1,8 +1,3 @@
-/* ==========================================================================
-   fx.js — camada de efeitos do portfólio Rafamonte
-   Depende de script.js (usa `translations`, `setTheme`, `setLanguage`).
-   Tudo aqui é opcional: se algo falhar, o site base continua funcionando.
-   ========================================================================== */
 (() => {
   'use strict';
 
@@ -18,7 +13,6 @@
     set(k, v) { try { sessionStorage.setItem(k, v); } catch { /* ignore */ } }
   };
 
-  /* ---------- Traduções extras (mescladas ao dicionário do script.js) ---------- */
   const EXTRA = {
     'pt-BR': {
       'projects.academicFair': 'PROJETO ACADÊMICO · FEIRA DE PROJETOS USF',
@@ -64,14 +58,12 @@
   try {
     Object.assign(translations['pt-BR'], EXTRA['pt-BR']);
     Object.assign(translations.en, EXTRA.en);
-  } catch { /* translations indisponível */ }
+  } catch { }
 
-  /* ---------- Observador único de idioma ---------- */
   const langListeners = [];
   const onLang = (fn) => langListeners.push(fn);
   new MutationObserver(() => langListeners.forEach((fn) => fn())).observe(root, { attributes: true, attributeFilter: ['lang'] });
 
-  /* ---------- Boot ---------- */
   const BOOT = {
     'pt-BR': {
       skip: 'toque ou pressione qualquer tecla para pular',
@@ -126,7 +118,6 @@
     finish();
   }
 
-  /* ---------- Progresso de rolagem ---------- */
   function initProgress() {
     const bar = $('.scroll-progress i');
     if (!bar) return;
@@ -139,7 +130,6 @@
     update();
   }
 
-  /* ---------- Brilho do cursor + luz nos cards + botões magnéticos ---------- */
   function initPointerFx() {
     if (!fine || reduced) return;
 
@@ -181,7 +171,6 @@
       btn.addEventListener('pointerleave', () => { btn.style.translate = ''; });
     });
 
-    // inclinação 3D da bancada do hero
     const art = $('.hero-art');
     const svg = $('.circuit-art');
     if (art && svg) {
@@ -195,7 +184,6 @@
     }
   }
 
-  /* ---------- Rede de nós no fundo do hero ---------- */
   function initNetwork() {
     const hero = $('.hero');
     if (!hero) return;
@@ -287,7 +275,6 @@
     start();
   }
 
-  /* ---------- Typewriter do hero ---------- */
   function initRoles() {
     const el = $('#role-text');
     if (!el) return;
@@ -320,7 +307,6 @@
     tick();
   }
 
-  /* ---------- Faixa de tecnologias ---------- */
   function initTicker() {
     const track = $('.ticker-track');
     const group = $('.ticker-group');
@@ -344,7 +330,6 @@
     }, { passive: true });
   }
 
-  /* ---------- Contadores ---------- */
   function initCounters() {
     const els = $$('[data-count]');
     if (!els.length) return;
@@ -371,7 +356,6 @@
     onLang(() => els.forEach((el) => { if (el.dataset.done) el.textContent = fmt(Number(el.dataset.count)); }));
   }
 
-  /* ---------- Medidores de habilidade ---------- */
   function initMeters() {
     const LEVELS = { 'skills.advanced': 88, 'skills.gitLevel': 88, 'skills.basicInter': 72, 'skills.intermediate': 55, 'skills.basic': 28 };
     $$('.skill-list li').forEach((li) => {
@@ -388,7 +372,6 @@
     });
   }
 
-  /* ---------- Revelação de elementos novos ---------- */
   function initReveal() {
     const targets = $$('.ticker, .stats-strip, .term');
     targets.forEach((el, i) => {
@@ -402,7 +385,6 @@
     targets.forEach((el) => io.observe(el));
   }
 
-  /* ---------- Transição de tema em círculo ---------- */
   function initThemeTransition() {
     const btn = $('.theme-toggle');
     if (!btn || reduced || !document.startViewTransition || typeof setTheme !== 'function') return;
@@ -420,7 +402,6 @@
     }, true);
   }
 
-  /* ---------- Matrix (easter egg) ---------- */
   let stopMatrix = null;
   function matrix(ms = 7000) {
     if (reduced || document.getElementById('matrix')) return false;
@@ -464,7 +445,6 @@
     return true;
   }
 
-  /* ---------- Terminal interativo ---------- */
   const LINKS = {
     github: 'https://github.com/Famontegro',
     linkedin: 'https://www.linkedin.com/in/rafael-montenegro-ribeiro/',
@@ -670,7 +650,6 @@
     print(t().banner, 'dim');
   }
 
-  /* ---------- Extras: título ao sair, console, Konami ---------- */
   function initExtras() {
     let saved = '';
     document.addEventListener('visibilitychange', () => {
@@ -697,11 +676,9 @@
     } catch { /* ignore */ }
   }
 
-  /* ---------- Início ---------- */
   function init() {
-    // remove animações SMIL se o usuário prefere menos movimento
     if (reduced) $$('animateTransform').forEach((a) => a.remove());
-    if (typeof setLanguage === 'function') setLanguage(L()); // aplica traduções extras
+    if (typeof setLanguage === 'function') setLanguage(L());
     const steps = [boot, initProgress, initPointerFx, initNetwork, initRoles, initTicker, initCounters, initMeters, initReveal, initThemeTransition, initTerminal, initExtras];
     steps.forEach((fn) => { try { fn(); } catch (err) { console.warn('fx:', fn.name, err); } });
   }
