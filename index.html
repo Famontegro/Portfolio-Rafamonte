@@ -18,13 +18,13 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="tastes.css">
-  <link rel="stylesheet" href="fx.css">
-  <link rel="stylesheet" href="ajustes.css">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="tastes.css?v=2">
+  <link rel="stylesheet" href="fx.css?v=3">
+  <script>try { var t = localStorage.getItem('rafamonte-theme-choice'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) { }</script>
   <script>try { if (sessionStorage.getItem('rafamonte-booted')) document.documentElement.classList.add('no-boot'); } catch (e) { }</script>
-  <script src="script.js" defer></script>
-  <script src="fx.js" defer></script>
+  <script src="script.js?v=2" defer></script>
+  <script src="fx.js?v=2" defer></script>
 </head>
 
 <body>
@@ -40,7 +40,7 @@
   <header class="site-header" id="top">
     <nav class="nav shell" aria-label="Navegação principal">
       <a class="brand" href="#inicio" aria-label="Rafamonte — início"><span
-          class="brand-mark">R:</span><span>Rafamonte<span class="brand-dot">.</span></span></a>
+          class="brand-mark"><b>R<i>:</i></b></span><span>Rafamonte<span class="brand-dot">.</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
         aria-label="Abrir menu"><span></span><span></span></button>
       <div class="nav-links" id="nav-links">
@@ -91,7 +91,7 @@
         </div>
       </div>
       <div class="hero-scroll shell"><span class="scroll-line"></span><span class="mono" data-i18n="hero.scroll">ROLE
-          PARA EXPLORAR</span><span class="mono">01 — 08</span></div>
+          PARA EXPLORAR</span><span class="mono">01 — 07</span></div>
     </section>
 
     <div class="ticker" aria-hidden="true">
@@ -156,7 +156,7 @@
               <img class="project-photo" src="imagens-site\img\projeto-controle-acesso.jpg"
                 alt="Equipe ao lado do projeto de controle de acesso NFC/RFID na Feira de Projetos da USF"
                 width="1400" height="1050" loading="lazy" decoding="async">
-              <div class="visual-top mono"><span>PROJETO 003</span><span>2026 · USF</span></div>
+              <div class="visual-top mono"><span><span data-i18n="projects.label">PROJETO</span> 003</span><span>2026 · USF</span></div>
               <div class="visual-label mono">ACCESS CONTROL / NFC-RFID</div>
             </div>
             <div class="project-content">
@@ -179,7 +179,7 @@
           </article>
           <article class="project-card">
             <div class="project-visual visual-code">
-              <div class="visual-top mono"><span>PROJETO 002</span><span>C / CLI</span></div>
+              <div class="visual-top mono"><span><span data-i18n="projects.label">PROJETO</span> 002</span><span>C / CLI</span></div>
               <div class="terminal">
                 <div class="terminal-bar"><i></i><i></i><i></i><span class="mono">scientific_calc.c</span></div>
                 <pre class="mono"><span class="code-muted">01</span> <span class="code-purple">#include</span> <span class="code-green">&lt;stdio.h&gt;</span>
@@ -213,7 +213,7 @@
               <img class="project-photo" src="imagens-site\img\projeto-prevencao-incendios.jpg"
                 alt="Três colegas segurando o protótipo de prevenção de incêndios, uma casinha de madeira com sensor e display"
                 width="1400" height="1050" loading="lazy" decoding="async">
-              <div class="visual-top mono"><span>PROJETO 001</span><span>2026 · USF</span></div>
+              <div class="visual-top mono"><span><span data-i18n="projects.label">PROJETO</span> 001</span><span>2026 · USF</span></div>
               <div class="visual-label mono">SENSING / PREVENTION / RESPONSE</div>
             </div>
             <div class="project-content">
@@ -229,8 +229,8 @@
               <div class="tag-list"><span data-i18n="projects.sensors">Sensores</span><span
                   data-i18n="projects.automation">Automação</span><span data-i18n="projects.safety">Prevenção</span>
               </div>
-              <div class="project-links"><span class="text-link" data-i18n="projects.detailsSoon">Detalhes em
-                  breve</span></div>
+              <div class="project-links"><a href="https://github.com/Famontegro/Prevencao-de-Incendio" target="_blank"
+                  rel="noreferrer" data-i18n="projects.repo">Ver repositório <span>↗</span></a></div>
             </div>
           </article>
         </div>
@@ -266,8 +266,8 @@
             </div>
             <ul class="skill-list">
               <li><span>Git &amp; GitHub<em class="origin">Curso em Vídeo</em></span><span class="level" data-i18n="skills.gitLevel">Avançado</span></li>
-              <li><span>Visual Studio Code</span><span class="level" data-i18n="skills.daily.per.ad.aca">Uso pessoal e acadêmico</span></li>
-              <li><span>Arduino IDE</span><span class="level" data-i18n="skills.daily">Uso acadêmico</span></li>
+              <li><span>Visual Studio Code</span><span class="level" data-i18n="skills.advanced">Avançado</span></li>
+              <li><span>Arduino IDE</span><span class="level" data-i18n="skills.intermediate">Intermediário</span></li>
               <li><span>Linux</span><span class="level" data-i18n="skills.basic">Básico</span></li>
             </ul>
           </article>
@@ -277,17 +277,12 @@
                 data-i18n="skills.allUsf">Tudo na USF</em><span class="skill-count mono">03 — 06</span>
             </div>
             <ul class="skill-list">
-              <li><span>Arduino</span><span class="level" data-i18n="skills.projects">Projetos acadêmicos</span></li>
-              <li><span data-i18n="skills.circuits">Circuitos eletrônicos</span><span class="level"
-                  data-i18n="skills.projects">Projetos acadêmicos</span></li>
-              <li><span data-i18n="skills.components">Componentes eletrônicos</span><span class="level"
-                  data-i18n="skills.learning">Em desenvolvimento</span></li>
-              <li><span data-i18n="skills.embedded">Sistemas embarcados</span><span class="level"
-                  data-i18n="skills.learning">Em desenvolvimento</span></li>
-              <li><span data-i18n="skills.sensors">Sensores e atuadores</span><span class="level"
-                  data-i18n="skills.learning">Em desenvolvimento</span></li>
-              <li><span data-i18n="skills.automation">Automação</span><span class="level" data-i18n="skills.learning">Em
-                  desenvolvimento</span></li>
+              <li><span>Arduino</span><span class="level" data-i18n="skills.intermediate">Intermediário</span></li>
+              <li><span data-i18n="skills.circuits">Circuitos eletrônicos</span><span class="level" data-i18n="skills.basicInter">Intermediário-avançado</span></li>
+              <li><span data-i18n="skills.components">Componentes eletrônicos</span><span class="level" data-i18n="skills.basicInter">Intermediário-avançado</span></li>
+              <li><span data-i18n="skills.embedded">Sistemas embarcados</span><span class="level" data-i18n="skills.intermediate">Intermediário</span></li>
+              <li><span data-i18n="skills.sensors">Sensores e atuadores</span><span class="level" data-i18n="skills.basicInter">Intermediário-avançado</span></li>
+              <li><span data-i18n="skills.automation">Automação</span><span class="level" data-i18n="skills.intermediate">Intermediário</span></li>
             </ul>
           </article>
         </div>
@@ -302,38 +297,11 @@
       </div>
     </section>
 
-    <section class="section section-interests section-pad" id="interesses">
-      <div class="shell">
-        <div class="section-heading">
-          <p class="eyebrow"><span class="section-index">04</span><span data-i18n="interests.kicker">CURIOSIDADE TAMBÉM
-              É COMBUSTÍVEL</span></p>
-          <h2 data-i18n="interests.heading">Além do código<span class="accent-dot">.</span></h2>
-          <p class="interest-intro" data-i18n="interests.intro">O que me faz querer abrir mais uma aba, desmontar mais
-            um circuito e descobrir como tudo se conecta.</p>
-        </div>
-        <div class="interest-grid">
-          <div class="interest-card"><span class="interest-glyph">⌁</span><span
-              data-i18n="interests.electronics">Eletrônica e circuitos</span><span class="interest-arrow">↗</span></div>
-          <div class="interest-card"><span class="interest-glyph">⚙</span><span data-i18n="interests.robotics">Robótica
-              e automação</span><span class="interest-arrow">↗</span></div>
-          <div class="interest-card"><span class="interest-glyph">⌑</span><span
-              data-i18n="interests.security">Cibersegurança</span><span class="interest-arrow">↗</span></div>
-          <div class="interest-card"><span class="interest-glyph">✳</span><span data-i18n="interests.ai">Inteligência
-              artificial</span><span class="interest-arrow">↗</span></div>
-          <div class="interest-card"><span class="interest-glyph">▦</span><span data-i18n="interests.hardware">Hardware
-              e sistemas embarcados</span><span class="interest-arrow">↗</span></div>
-          <div class="interest-card"><span class="interest-glyph">⌘</span><span
-              data-i18n="interests.software">Desenvolvimento de software</span><span class="interest-arrow">↗</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section section-tastes section-pad" id="gostos">
       <div class="shell">
         <div class="section-heading heading-row">
           <div>
-            <p class="eyebrow"><span class="section-index">05</span><span data-i18n="tastes.kicker">UM POUCO ALÉM DA
+            <p class="eyebrow"><span class="section-index">04</span><span data-i18n="tastes.kicker">UM POUCO ALÉM DA
                 TECNOLOGIA</span></p>
             <h2 data-i18n="tastes.heading">Gostos pessoais<span class="accent-dot">.</span></h2>
           </div>
@@ -392,7 +360,7 @@
     <section class="section section-journey section-pad" id="trajetoria">
       <div class="shell journey-grid">
         <div class="section-heading">
-          <p class="eyebrow"><span class="section-index">06</span><span data-i18n="journey.kicker">UM PASSO DE CADA
+          <p class="eyebrow"><span class="section-index">05</span><span data-i18n="journey.kicker">UM PASSO DE CADA
               VEZ</span></p>
           <h2 data-i18n="journey.heading">Minha trajetória<span class="accent-dot">.</span></h2>
           <p class="journey-note" data-i18n="journey.note">Ainda no começo, com bastante espaço pela frente para
@@ -423,7 +391,7 @@
               class="timeline-marker"></span>
             <div>
               <h3 data-i18n="journey.y2026">Engenharia da Computação · USF</h3>
-              <p data-i18n="journey.d2026">Ingresso na Universidade São Francisco, campus Bragança Paulista. Segundo
+              <p data-i18n="journey.d2026">Ingresso na Universidade São Francisco, campus Bragança Paulista. Terceiro
                 semestre do curso.</p>
             </div>
           </article>
@@ -451,7 +419,7 @@
       <div class="shell">
         <div class="section-heading heading-row">
           <div>
-            <p class="eyebrow"><span class="section-index">07</span><span data-i18n="terminal.kicker">PARA QUEM GOSTA DE
+            <p class="eyebrow"><span class="section-index">06</span><span data-i18n="terminal.kicker">PARA QUEM GOSTA DE
                 LINHA DE COMANDO</span></p>
             <h2 data-i18n="terminal.heading">Prefere o terminal<span class="accent-dot">?</span></h2>
           </div>
@@ -467,6 +435,7 @@
               autocomplete="off" placeholder="digite um comando" aria-label="Terminal">
           </form>
           <div class="term-chips">
+            <button type="button" class="term-stop" id="term-stop" hidden>Ctrl + C (^C)</button>
             <button type="button" data-cmd="help">help</button>
             <button type="button" data-cmd="whoami">whoami</button>
             <button type="button" data-cmd="projects">projects</button>
@@ -482,7 +451,7 @@
     <section class="contact section-pad" id="contato">
       <div class="shell">
         <div class="contact-top">
-          <p class="eyebrow"><span class="section-index">08</span><span data-i18n="contact.kicker">CONTATO</span></p>
+          <p class="eyebrow"><span class="section-index">07</span><span data-i18n="contact.kicker">CONTATO</span></p>
           <h2 data-i18n="contact.heading">Vamos construir<br>algo interessante<span class="accent-dot">?</span></h2>
           <p class="contact-lead" data-i18n="contact.lead">Estou aberto a oportunidades, projetos, conexões e
             experiências que contribuam para minha evolução na tecnologia.</p>
@@ -523,8 +492,10 @@
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner"><a class="brand footer-brand" href="#inicio"><span
-          class="brand-mark">R:</span><span>Rafamonte<span class="brand-dot">.</span></span></a><span
-        class="footer-copy" data-i18n="footer.copy">Site feito com VibeCoding</span><span
+          class="brand-mark"><b>R<i>:</i></b></span><span>Rafamonte<span class="brand-dot">.</span></span></a><span
+        class="footer-copy"><span data-i18n="footer.copy">Site feito com VibeCoding</span> · <a class="footer-repo"
+          href="https://github.com/Famontegro/Portfolio-Rafamonte" target="_blank" rel="noreferrer"
+          data-i18n="footer.repo">Código no GitHub ↗</a></span><span
         class="mono footer-year">© 2026 · RAFAEL MONTENEGRO RIBEIRO</span><a class="back-top mono" href="#top"
         data-i18n="footer.top">VOLTAR AO TOPO ↑</a></div>
   </footer>

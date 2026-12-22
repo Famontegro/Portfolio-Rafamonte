@@ -147,12 +147,13 @@
     };
     window.addEventListener('pointermove', (e) => {
       tx = e.clientX; ty = e.clientY;
-      glow.classList.add('on');
+      // sem brilho sobre o contato: o fundo dessa seção fica parado
+      glow.classList.toggle('on', !e.target.closest?.('#contato'));
       if (!running) { running = true; requestAnimationFrame(loop); }
     }, { passive: true });
     document.addEventListener('pointerleave', () => glow.classList.remove('on'));
 
-    $$('.project-card, .skill-card, .interest-card, .taste-card, .contact-form-wrap').forEach((card) => {
+    $$('.project-card, .skill-card, .taste-card').forEach((card) => {
       card.classList.add('spot');
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
@@ -403,21 +404,25 @@
   }
 
   let stopMatrix = null;
-  function matrix(ms = 7000) {
+  function matrix() {
     if (reduced || document.getElementById('matrix')) return false;
     const c = document.createElement('canvas');
     c.id = 'matrix';
     c.setAttribute('aria-hidden', 'true');
     document.body.appendChild(c);
     const ctx = c.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const W = window.innerWidth, H = window.innerHeight;
-    c.width = W * dpr; c.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const size = 16;
-    const drops = Array.from({ length: Math.ceil(W / size) }, () => Math.random() * -40);
+    let W = 0, H = 0, drops = [];
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      c.width = W * dpr; c.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.font = `${size}px "DM Mono", monospace`;
+      drops = Array.from({ length: Math.ceil(W / size) }, (_, i) => drops[i] ?? Math.random() * -40);
+    };
+    resize();
     const chars = '01{}[]<>/;=+*#ABCDEF$%&';
-    ctx.font = `${size}px "DM Mono", monospace`;
     const id = setInterval(() => {
       ctx.globalCompositeOperation = 'destination-out';
       ctx.fillStyle = 'rgba(0,0,0,.14)';
@@ -430,17 +435,29 @@
         drops[i] = y * size > H && Math.random() > 0.975 ? 0 : y + 1;
       });
     }, 50);
+    const stopBtn = $('#term-stop');
+    const toggle = (on) => {
+      document.body.classList.toggle('matrix-on', on);
+      if (stopBtn) stopBtn.hidden = !on;
+    };
     const end = () => {
       clearInterval(id);
-      clearTimeout(timeout);
+      window.removeEventListener('resize', resize);
       window.removeEventListener('keydown', onKey);
+      stopBtn?.removeEventListener('click', end);
+      toggle(false);
       c.style.opacity = '0';
       setTimeout(() => c.remove(), 850);
       stopMatrix = null;
+      document.dispatchEvent(new CustomEvent('matrix:stop'));
     };
-    const onKey = (e) => { if (e.key === 'Escape') end(); };
-    const timeout = setTimeout(end, ms);
+    const onKey = (e) => {
+      if (e.ctrlKey && e.key.toLowerCase() === 'c') { e.preventDefault(); end(); }
+    };
+    window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('keydown', onKey);
+    stopBtn?.addEventListener('click', end);
+    toggle(true);
     stopMatrix = end;
     return true;
   }
@@ -455,7 +472,9 @@
     serializd: 'https://www.serializd.com/user/Rafamonte/shows',
     flickr: 'https://www.flickr.com/photos/205078036@N07/',
     nfc: 'https://github.com/Famontegro/ProjetoNFC',
-    calc: 'https://github.com/Famontegro/Calculadora-Cientifica-Avancada-em-C-usando-uma-Biblioteca'
+    calc: 'https://github.com/Famontegro/Calculadora-Cientifica-Avancada-em-C-usando-uma-Biblioteca',
+    incendio: 'https://github.com/Famontegro/Prevencao-de-Incendio',
+    portfolio: 'https://github.com/Famontegro/Portfolio-Rafamonte'
   };
 
   const T = {
@@ -469,22 +488,25 @@
         ['matrix', 'não me pergunte'], ['clear', 'limpa o terminal']
       ],
       whoami: ['rafael montenegro ribeiro', 'estudante de Engenharia da Computação · USF · Bragança Paulista, SP'],
-      about: ['2º semestre, aprendendo colocando a mão na massa.', 'C, Arduino, circuitos e web. Próximos alvos: cibersegurança, embarcados e IA.'],
+      about: ['3º semestre, aprendendo colocando a mão na massa.', 'C, Arduino, circuitos e web. Próximos alvos: cibersegurança, embarcados e IA.'],
       projects: [
-        ['001', 'Sistema de Controle de Acesso', 'Arduino · RC522 · NFC/RFID'],
+        ['003', 'Sistema de Controle de Acesso', 'Arduino · RC522 · NFC/RFID'],
         ['002', 'Calculadora Científica em C', '44 menus · 107 operações · 3.069 linhas'],
-        ['003', 'Prevenção de Incêndios', 'em desenvolvimento']
+        ['001', 'Prevenção de Incêndios', 'em desenvolvimento']
       ],
-      projectsTip: 'dica: open nfc · open calc',
+      projectsTip: 'dica: open nfc · open calc · open incendio',
       skills: ['programação   C · Python · HTML · CSS', 'ferramentas   Git/GitHub · VS Code · Arduino IDE · Linux', 'eletrônica    Arduino · circuitos · sensores · embarcados'],
       contact: ['email      rafamonte98@gmail.com', 'github     github.com/Famontegro', 'linkedin   linkedin.com/in/rafael-montenegro-ribeiro', 'instagram  @famontegro'],
-      ls: ['projetos/  habilidades/  gostos/  trajetoria/  contato.txt'],
+      noDir: (p) => `cd: diretório não encontrado: ${p}`,
+      noFile: (p) => `arquivo ou diretório não encontrado: ${p}`,
+      isDir: (p) => `cat: ${p}: é um diretório`,
+      catUsage: 'uso: cat <arquivo.txt>',
       notFound: (c) => `comando não encontrado: ${c}. digite help.`,
       sudo: ['rafael não está no arquivo sudoers. Este incidente será reportado. (brincadeira.)'],
       hire: ['[sudo] permissão concedida.', 'iniciando contratação... erro 404: setor de RH não encontrado.', 'dica: mande um e-mail para rafamonte98@gmail.com'],
       coffee: ['☕ cafeína carregada. produtividade +12%.'],
       exit: ['não há para onde fugir. role a página ou continue brincando.'],
-      matrixOn: 'entrando na matrix... (Esc para sair)',
+      matrixOn: 'entrando na matrix... (Ctrl + C para sair)',
       matrixOff: 'movimento reduzido está ativo, então a matrix fica para outro dia.',
       themeSet: (m) => `tema: ${m === 'dark' ? 'escuro' : 'claro'}`,
       langSet: (m) => `idioma: ${m === 'en' ? 'inglês' : 'português'}`,
@@ -504,22 +526,25 @@
         ['matrix', "don't ask"], ['clear', 'clear the terminal']
       ],
       whoami: ['rafael montenegro ribeiro', 'Computer Engineering student · USF · Bragança Paulista, Brazil'],
-      about: ['2nd semester, learning by getting hands-on.', 'C, Arduino, circuits and web. Next targets: cybersecurity, embedded systems and AI.'],
+      about: ['3rd semester, learning by getting hands-on.', 'C, Arduino, circuits and web. Next targets: cybersecurity, embedded systems and AI.'],
       projects: [
-        ['001', 'Access Control System', 'Arduino · RC522 · NFC/RFID'],
+        ['003', 'Access Control System', 'Arduino · RC522 · NFC/RFID'],
         ['002', 'Scientific Calculator in C', '44 menus · 107 operations · 3,069 lines'],
-        ['003', 'Fire Prevention System', 'in development']
+        ['001', 'Fire Prevention System', 'in development']
       ],
-      projectsTip: 'tip: open nfc · open calc',
+      projectsTip: 'tip: open nfc · open calc · open incendio',
       skills: ['programming  C · Python · HTML · CSS', 'tools        Git/GitHub · VS Code · Arduino IDE · Linux', 'electronics  Arduino · circuits · sensors · embedded'],
       contact: ['email      rafamonte98@gmail.com', 'github     github.com/Famontegro', 'linkedin   linkedin.com/in/rafael-montenegro-ribeiro', 'instagram  @famontegro'],
-      ls: ['projects/  skills/  favorites/  journey/  contact.txt'],
+      noDir: (p) => `cd: no such directory: ${p}`,
+      noFile: (p) => `no such file or directory: ${p}`,
+      isDir: (p) => `cat: ${p}: is a directory`,
+      catUsage: 'usage: cat <file.txt>',
       notFound: (c) => `command not found: ${c}. type help.`,
       sudo: ['rafael is not in the sudoers file. This incident will be reported. (just kidding.)'],
       hire: ['[sudo] permission granted.', 'starting hiring process... error 404: HR department not found.', 'tip: send an email to rafamonte98@gmail.com'],
       coffee: ['☕ caffeine loaded. productivity +12%.'],
       exit: ['nowhere to run. scroll the page or keep playing.'],
-      matrixOn: 'entering the matrix... (Esc to exit)',
+      matrixOn: 'entering the matrix... (Ctrl + C to exit)',
       matrixOff: 'reduced motion is on, so the matrix will have to wait.',
       themeSet: (m) => `theme: ${m}`,
       langSet: (m) => `language: ${m === 'en' ? 'English' : 'Portuguese'}`,
@@ -531,6 +556,78 @@
     }
   };
 
+  /* ---- sistema de arquivos do terminal (easter egg: cd, ls, cat, pwd) ----
+     O conteúdo vem da própria página, então acompanha o idioma e as edições do HTML. */
+  const clean = (el) => {
+    if (!el) return '';
+    const copy = el.cloneNode(true);
+    $$('em, .meter', copy).forEach((x) => x.remove());
+    return copy.textContent.replace(/\s+/g, ' ').trim();
+  };
+  const file = (pt, en, read) => ({ name: { 'pt-BR': pt, en }, read });
+  const dir = (pt, en, children) => ({ name: { 'pt-BR': pt, en }, children });
+
+  const projectFile = (pt, en, visual) => file(pt, en, () => {
+    const card = $(visual)?.closest('.project-card');
+    if (!card) return [];
+    return [
+      clean($('h3', card)),
+      clean($('.project-content > p:not(.project-type)', card)),
+      $$('.tag-list span', card).map(clean).join(' · '),
+      ...$$('.project-links a', card).map((a) => a.href)
+    ];
+  });
+  const skillFile = (pt, en, index) => file(pt, en, () => {
+    const card = $$('.skill-card')[index];
+    return card ? $$('.skill-list li', card).map((li) =>
+      `${clean($('span:first-child', li)).padEnd(28)}${clean($('.level', li))}`) : [];
+  });
+  const tasteFile = (pt, en, selector) => file(pt, en, () => {
+    const card = $(selector);
+    if (!card) return [];
+    return [clean($('h3', card)), clean($('.taste-description', card)), ...$$('a', card).map((a) => a.href)];
+  });
+  const yearFile = (year) => file(`${year}.txt`, `${year}.txt`, () =>
+    $$('.timeline-item').filter((i) => clean($('.timeline-year', i)).startsWith(year))
+      .flatMap((i) => [clean($('h3', i)), '  ' + clean($('p', i))]));
+
+  const FS = dir('~', '~', [
+    dir('projetos', 'projects', [
+      projectFile('controle-de-acesso.txt', 'access-control.txt', '.visual-nfc'),
+      projectFile('calculadora-cientifica.txt', 'scientific-calculator.txt', '.visual-code'),
+      projectFile('prevencao-de-incendios.txt', 'fire-prevention.txt', '.visual-fire')
+    ]),
+    dir('habilidades', 'skills', [
+      skillFile('programacao.txt', 'programming.txt', 0),
+      skillFile('ferramentas.txt', 'tools.txt', 1),
+      skillFile('eletronica.txt', 'electronics.txt', 2)
+    ]),
+    dir('gostos', 'favorites', [
+      tasteFile('musica.txt', 'music.txt', '.taste-music'),
+      tasteFile('pedal.txt', 'cycling.txt', '.taste-outdoors'),
+      tasteFile('filmes-e-series.txt', 'films-and-series.txt', '.taste-cinema'),
+      tasteFile('fotografia.txt', 'photography.txt', '.taste-photo')
+    ]),
+    dir('trajetoria', 'journey', [yearFile('2025'), yearFile('2026'), yearFile('2027')]),
+    file('sobre.txt', 'about.txt', () => T[L()].about),
+    file('contato.txt', 'contact.txt', () => T[L()].contact)
+  ]);
+
+  // resolve um caminho a partir de `from` (pilha de nós); aceita nomes em PT ou EN
+  function resolvePath(path, from) {
+    let stack = /^[~/]/.test(path) ? [FS] : [...from];
+    for (const part of path.replace(/^~/, '').split('/')) {
+      if (!part || part === '.') continue;
+      if (part === '..') { if (stack.length > 1) stack.pop(); continue; }
+      const next = stack[stack.length - 1].children?.find((n) =>
+        Object.values(n.name).some((v) => v === part.toLowerCase()));
+      if (!next) return null;
+      stack.push(next);
+    }
+    if (path.endsWith('/') && !stack[stack.length - 1].children) return null;
+    return stack;
+  }
+
   function initTerminal() {
     const box = $('#term');
     const body = $('#term-body');
@@ -541,24 +638,38 @@
     const history = [];
     let hIdx = 0;
     let queue = Promise.resolve();
+    let cwd = [FS];
+    const pathText = () => cwd.map((n) => n.name[L()]).join('/');
+    const promptText = () => (cwd.length > 1 ? `${pathText()} $` : '$');
+    const label = $('.term-prompt', box);
+    const title = $('.term-bar span', box);
+    const showPath = () => {
+      if (label) label.textContent = promptText();
+      if (title) title.textContent = `rafael@rafamonte: ${pathText()}`;
+    };
+    const entry = (n) => n.name[L()] + (n.children ? '/' : '');
 
-    const addLine = (text, cls) => {
+    const addLine = (text, cls, prompt) => {
       const d = document.createElement('div');
       d.className = 'term-line' + (cls ? ' ' + cls : '');
       d.textContent = text;
+      if (prompt) d.dataset.prompt = prompt;
       body.appendChild(d);
       body.scrollTop = body.scrollHeight;
     };
     const print = (lines, cls) => {
       const arr = [].concat(lines);
+      const prompt = cls === 'cmd' ? promptText() : '';
       queue = queue.then(async () => {
-        for (const l of arr) { addLine(l, cls); if (!reduced) await wait(24); }
+        for (const l of arr) { addLine(l, cls, prompt); if (!reduced) await wait(24); }
       });
       return queue;
     };
     const setPlaceholder = () => { input.placeholder = t().placeholder; };
     setPlaceholder();
     onLang(setPlaceholder);
+    onLang(showPath);
+    document.addEventListener('matrix:stop', () => print('^C', 'dim'));
 
     const commands = {
       help() { print(t().help.map(([c, d]) => '  ' + c.padEnd(14) + d)); },
@@ -570,7 +681,30 @@
       },
       skills() { print(t().skills); },
       contact() { print(t().contact); },
-      ls() { print(t().ls); },
+      ls(args) {
+        const path = args[0] || '.';
+        const found = resolvePath(path, cwd);
+        if (!found) { print(t().noFile(path), 'err'); return; }
+        const node = found[found.length - 1];
+        print(node.children ? node.children.map(entry).join('  ') : entry(node));
+      },
+      cd(args) {
+        const path = args[0] || '~';
+        const found = resolvePath(path, cwd);
+        if (!found || !found[found.length - 1].children) { print(t().noDir(path), 'err'); return; }
+        cwd = found;
+        showPath();
+      },
+      cat(args) {
+        const path = args[0];
+        if (!path) { print(t().catUsage, 'err'); return; }
+        const found = resolvePath(path, cwd);
+        if (!found) { print(t().noFile(path), 'err'); return; }
+        const node = found[found.length - 1];
+        if (node.children) { print(t().isDir(path), 'err'); return; }
+        print(node.read().filter(Boolean));
+      },
+      pwd() { print(pathText()); },
       coffee() { print(t().coffee, 'ok'); },
       exit() { print(t().exit, 'dim'); },
       date() { print(new Date().toLocaleString(L())); },
@@ -635,8 +769,21 @@
         hIdx = Math.min(history.length, hIdx + 1);
         input.value = history[hIdx] || '';
       } else if (e.key === 'Tab') {
-        const v = input.value.trim().toLowerCase();
+        const v = input.value.trimStart().toLowerCase();
         if (!v) return;
+        const arg = v.match(/^(cd|ls|cat)\s+(\S*)$/);
+        if (arg) {
+          const [, cmd, typed] = arg;
+          const base = typed.slice(0, typed.lastIndexOf('/') + 1);
+          const found = resolvePath(base || '.', cwd);
+          if (!found) return;
+          const options = (found[found.length - 1].children || [])
+            .filter((n) => cmd !== 'cd' || n.children)
+            .map(entry)
+            .filter((name) => name.startsWith(typed.slice(base.length)));
+          if (options.length === 1) { e.preventDefault(); input.value = `${cmd} ${base}${options[0]}`; }
+          return;
+        }
         const match = Object.keys(commands).filter((c) => c.startsWith(v));
         if (match.length === 1) { e.preventDefault(); input.value = match[0] + ' '; }
       }
@@ -668,7 +815,7 @@
       if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) { pos = 0; return; }
       const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
       pos = k === seq[pos] ? pos + 1 : (k === seq[0] ? 1 : 0);
-      if (pos === seq.length) { pos = 0; matrix(9000); }
+      if (pos === seq.length) { pos = 0; matrix(); }
     });
 
     try {

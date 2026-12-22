@@ -1,5 +1,5 @@
 .section-tastes {
-  background: var(--surface);
+  background: var(--bg);
   border-block: 1px solid var(--line)
 }
 
@@ -17,7 +17,7 @@
   padding: 22px 23px;
   border: 1px solid var(--line);
   border-radius: 13px;
-  background: var(--bg);
+  background: var(--surface);
   transition: transform .2s, border-color .2s
 }
 
@@ -43,7 +43,7 @@
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 9px;
-  background: var(--surface);
+  background: var(--bg);
   color: var(--accent-dark);
   font-size: 17px
 }
@@ -154,7 +154,7 @@
   right: 0;
   bottom: 0;
   height: 74px;
-  background: linear-gradient(170deg, transparent 0 34%, color-mix(in srgb, var(--accent) 12%, var(--bg)) 35% 55%, transparent 56%), linear-gradient(10deg, transparent 0 43%, color-mix(in srgb, #efab70 20%, var(--bg)) 44% 62%, transparent 63%);
+  background: linear-gradient(170deg, transparent 0 34%, color-mix(in srgb, var(--accent) 12%, var(--surface)) 35% 55%, transparent 56%), linear-gradient(10deg, transparent 0 43%, color-mix(in srgb, #efab70 20%, var(--surface)) 44% 62%, transparent 63%);
   opacity: .75;
   pointer-events: none
 }

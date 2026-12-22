@@ -306,12 +306,17 @@ html[data-theme="dark"] .moon-icon {
 
 .hero-grid {
     display: grid;
-    grid-template-columns: 1.04fr .96fr;
+    grid-template-columns: 1fr;
+    justify-items: center;
     align-items: center;
-    gap: 28px
+    text-align: center
 }
 
 .hero-copy {
+    width: 100%;
+    max-width: 860px;
+    margin-inline: auto;
+    text-align: center;
     padding: 30px 0 10px;
     position: relative;
     z-index: 1
@@ -1171,98 +1176,8 @@ html[data-theme="dark"] .visual-fire {
     text-align: right
 }
 
-.section-interests {
-    background: var(--bg)
-}
-
-.interest-intro {
-    max-width: 470px;
-    color: var(--muted);
-    font-size: 12px;
-    margin: 18px 0 0;
-    line-height: 1.8
-}
-
 .accent-dot {
     color: var(--accent) !important
-}
-
-.interest-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px
-}
-
-.interest-card {
-    position: relative;
-    min-height: 96px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 20px 18px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
-    font-size: 11px;
-    font-weight: 600;
-    overflow: hidden;
-    transition: border-color .2s, transform .2s
-}
-
-.interest-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px)
-}
-
-.interest-glyph {
-    width: 31px;
-    height: 31px;
-    display: grid;
-    place-items: center;
-    border-radius: 8px;
-    background: var(--accent-soft);
-    color: var(--accent-dark);
-    font-size: 17px;
-    flex-shrink: 0
-}
-
-.interest-arrow {
-    margin-left: auto;
-    color: var(--faint);
-    font-size: 13px
-}
-
-.interest-music {
-    grid-column: span 2
-}
-
-.sound-wave {
-    position: absolute;
-    right: 18%;
-    height: 29px;
-    display: flex;
-    gap: 3px;
-    align-items: center;
-    opacity: .36
-}
-
-.sound-wave i {
-    width: 2px;
-    background: var(--accent);
-    border-radius: 4px;
-    height: 20%;
-}
-
-.sound-wave i:nth-child(3n) {
-    height: 72%
-}
-
-.sound-wave i:nth-child(3n+1) {
-    height: 44%
-}
-
-.sound-wave i:nth-child(4n) {
-    height: 95%
 }
 
 .section-journey {
@@ -1347,29 +1262,6 @@ html[data-theme="dark"] .visual-fire {
     color: var(--contact-text);
     position: relative;
     overflow: hidden
-}
-
-.contact::before {
-    content: "";
-    position: absolute;
-    right: -80px;
-    top: -190px;
-    width: 560px;
-    height: 560px;
-    border: 1px solid #00aaff18;
-    border-radius: 50%;
-    box-shadow: 0 0 0 50px #00aaff08, 0 0 0 100px #00aaff05
-}
-
-.contact::after {
-    content: "";
-    position: absolute;
-    right: 40px;
-    top: 90px;
-    width: 200px;
-    height: 200px;
-    border: 1px solid #00aaff13;
-    border-radius: 50%
 }
 
 .contact>.shell {
@@ -1618,11 +1510,6 @@ html[data-theme="dark"] .visual-fire {
 
     .hero {
         padding-top: 44px
-    }
-
-    .hero-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 5px
     }
 
     .hero-copy {
@@ -1908,32 +1795,6 @@ html[data-theme="dark"] .visual-fire {
         font-size: 8px
     }
 
-    .interest-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px
-    }
-
-    .interest-card {
-        min-height: 88px;
-        padding: 13px 11px;
-        gap: 9px;
-        font-size: 9px
-    }
-
-    .interest-glyph {
-        width: 28px;
-        height: 28px;
-        font-size: 15px
-    }
-
-    .interest-music {
-        grid-column: 1/-1
-    }
-
-    .sound-wave {
-        right: 13%
-    }
-
     .journey-grid {
         grid-template-columns: 1fr;
         gap: 36px
@@ -2033,14 +1894,6 @@ html[data-theme="dark"] .visual-fire {
         margin-inline: -8px
     }
 
-    .interest-card {
-        font-size: 8px
-    }
-
-    .interest-arrow {
-        font-size: 11px
-    }
-
     .form-heading {
         align-items: flex-start;
         flex-direction: column;
@@ -2075,4 +1928,24 @@ html[data-theme="dark"] .visual-fire {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important
     }
+}
+
+.brand-mark b {
+    font-weight: inherit
+}
+
+.brand-mark i {
+    font-style: normal;
+    color: var(--accent)
+}
+
+.footer-repo {
+    color: #a5b0b7;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color .2s
+}
+
+.footer-repo:hover {
+    color: var(--accent)
 }
