@@ -1,13 +1,3 @@
-/* ==========================================================================
-   ajustes.css — atualização de layout (dezembro/2026)
-   Carregado por último. Reúne as mudanças pedidas:
-   1. Hero centralizado, sem a ilustração da bancada
-   2. Foto no lugar da arte do "01 Sobre"
-   3. Fotos nos projetos 001 e 003
-   4. Fundo do Contato liso, sem círculos
-   ========================================================================== */
-
-/* ---------- 1. Hero centralizado ---------- */
 .hero-grid {
   grid-template-columns: 1fr;
   justify-items: center;
@@ -56,13 +46,11 @@
   background: var(--accent);
 }
 
-/* a rede de nós agora fica centralizada atrás do texto */
 .hero-net {
   -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 0, #000 34%, transparent 80%);
   mask-image: radial-gradient(ellipse at 50% 45%, #000 0, #000 34%, transparent 80%);
 }
 
-/* ---------- 2. Foto do "01 Sobre" ---------- */
 .about-visual.about-photo {
   display: block;
   height: auto;
@@ -96,8 +84,6 @@
   }
 }
 
-/* ---------- 3. Fotos dos projetos ---------- */
-/* os dois cards de baixo ficam com a mesma altura de imagem */
 .project-card:not(.project-featured) .project-visual {
   height: 280px;
 }
@@ -128,7 +114,6 @@
   transform: scale(1.04);
 }
 
-/* degradê suave para manter os rótulos legíveis sobre a foto */
 .project-visual.has-photo::after {
   content: "";
   position: absolute;
@@ -146,7 +131,6 @@
   text-shadow: 0 1px 6px rgba(0, 0, 0, .45);
 }
 
-/* ---------- 4. Contato com fundo liso ---------- */
 .contact::before,
 .contact::after {
   display: none;

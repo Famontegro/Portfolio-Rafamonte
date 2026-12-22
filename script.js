@@ -1,4 +1,3 @@
-/* Replace this endpoint if the Formspree form changes. */
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqppvzno";
 
 const translations = {
@@ -38,7 +37,7 @@ const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
 function savedValue(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } }
-function saveValue(key, value) { try { localStorage.setItem(key, value); } catch { /* Storage can be unavailable in private contexts. */ } }
+function saveValue(key, value) { try { localStorage.setItem(key, value); } catch { } }
 
 function setTheme(theme) {
   const chosen = theme === 'dark' ? 'dark' : 'light';
