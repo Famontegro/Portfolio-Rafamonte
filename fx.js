@@ -488,7 +488,7 @@
         ['matrix', 'não me pergunte'], ['clear', 'limpa o terminal']
       ],
       whoami: ['rafael montenegro ribeiro', 'estudante de Engenharia da Computação · USF · Bragança Paulista, SP'],
-      about: ['3º semestre, aprendendo colocando a mão na massa.', 'C, Arduino, circuitos e web. Próximos alvos: cibersegurança, embarcados e IA.'],
+      about: ['2 semestres concluídos, aprendendo colocando a mão na massa.', 'C, Arduino, circuitos e web. Próximos alvos: cibersegurança, embarcados e IA.'],
       projects: [
         ['003', 'Sistema de Controle de Acesso', 'Arduino · RC522 · NFC/RFID'],
         ['002', 'Calculadora Científica em C', '44 menus · 107 operações · 3.069 linhas'],
@@ -526,7 +526,7 @@
         ['matrix', "don't ask"], ['clear', 'clear the terminal']
       ],
       whoami: ['rafael montenegro ribeiro', 'Computer Engineering student · USF · Bragança Paulista, Brazil'],
-      about: ['3rd semester, learning by getting hands-on.', 'C, Arduino, circuits and web. Next targets: cybersecurity, embedded systems and AI.'],
+      about: ['2 semesters completed, learning by getting hands-on.', 'C, Arduino, circuits and web. Next targets: cybersecurity, embedded systems and AI.'],
       projects: [
         ['003', 'Access Control System', 'Arduino · RC522 · NFC/RFID'],
         ['002', 'Scientific Calculator in C', '44 menus · 107 operations · 3,069 lines'],
