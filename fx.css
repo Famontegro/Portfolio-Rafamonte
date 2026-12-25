@@ -982,3 +982,81 @@ a.origin:hover {
 .contact::after {
   display: none;
 }
+
+/* ---------- Habilidades: idiomas, competências e CRA ---------- */
+.skills-subhead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 44px 0 16px;
+  color: var(--faint);
+  font-size: 9px;
+}
+
+.skills-subhead::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* competências: sem nível, então a linha ganha um ícone e um pouco mais de respiro */
+.skill-list .soft-item {
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.skill-list .soft-item > .soft-glyph {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* CRA em destaque */
+.skill-card.cra-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(155deg, var(--accent-soft), transparent 62%), var(--bg);
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
+}
+
+.cra-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 0 4px;
+}
+
+.cra-value {
+  margin: 0;
+  font-size: clamp(46px, 5.4vw, 64px);
+  font-weight: 800;
+  letter-spacing: -.07em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cra-label {
+  margin: 14px 0 0;
+  color: var(--accent-dark);
+  font-size: 8.5px;
+  line-height: 1.6;
+}
+
+.cra-note {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
