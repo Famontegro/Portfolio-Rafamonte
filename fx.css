@@ -9,7 +9,7 @@
   color: #c4d1d8;
   cursor: pointer;
   transition: opacity .55s ease, visibility .55s;
-  /* rede de segurança: some sozinho mesmo se o JS não rodar */
+
   animation: bootFailsafe .5s ease 5s forwards;
 }
 
@@ -625,7 +625,6 @@ body.is-booting {
   color: #ff9a92;
 }
 
-/* terminal fica acima da chuva para o botão de parar continuar legível */
 body.matrix-on .term {
   position: relative;
   z-index: 901;
@@ -844,7 +843,6 @@ a.origin:hover {
   }
 }
 
-/* ---- antigo ajustes.css ---- */
 .hero-grid {
   grid-template-columns: 1fr;
   justify-items: center;
@@ -983,7 +981,6 @@ a.origin:hover {
   display: none;
 }
 
-/* ---------- Habilidades: idiomas, competências e CRA ---------- */
 .skills-subhead {
   display: flex;
   align-items: center;
@@ -1000,7 +997,6 @@ a.origin:hover {
   background: var(--line);
 }
 
-/* competências: sem nível, então a linha ganha um ícone e um pouco mais de respiro */
 .skill-list .soft-item {
   justify-content: flex-start;
   gap: 12px;
@@ -1022,7 +1018,6 @@ a.origin:hover {
   line-height: 1;
 }
 
-/* CRA em destaque */
 .skill-card.cra-card {
   display: flex;
   flex-direction: column;

@@ -10,7 +10,7 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const mem = {
     get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
-    set(k, v) { try { sessionStorage.setItem(k, v); } catch { /* ignore */ } }
+    set(k, v) { try { sessionStorage.setItem(k, v); } catch { } }
   };
 
   const EXTRA = {
@@ -556,8 +556,6 @@
     }
   };
 
-  /* ---- sistema de arquivos do terminal (easter egg: cd, ls, cat, pwd) ----
-     O conteúdo vem da própria página, então acompanha o idioma e as edições do HTML. */
   const clean = (el) => {
     if (!el) return '';
     const copy = el.cloneNode(true);
@@ -820,7 +818,7 @@
 
     try {
       console.log('%c rafamonte_ ', 'background:#00aaff;color:#07131a;font-weight:800;padding:4px 8px;border-radius:4px', 'Curioso? Abra o terminal na página e digite help. Ou tente o código Konami.');
-    } catch { /* ignore */ }
+    } catch { }
   }
 
   function init() {
